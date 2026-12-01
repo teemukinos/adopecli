@@ -106,8 +106,9 @@ class DescriptorTest(unittest.TestCase):
     def test_descriptor_shape_and_schema_keywords(self):
         for d in descriptors.describe_all()['operations']:
             with self.subTest(d['operation']):
-                self.assertEqual(sorted(d), ['example', 'family', 'operation', 'parameters', 'rules', 'schema_version',
-                                             'source_required', 'summary'])
+                optional = ['fonts'] if descriptors.bundled_fonts(d['operation']) else []
+                self.assertEqual(sorted(d), sorted(['example', 'family', 'operation', 'parameters', 'rules', 'schema_version',
+                                                    'source_required', 'summary'] + optional))
                 self.assertEqual(d['family'], d['operation'].split('.')[0])
                 self.assertTrue(10 <= len(d['summary']) <= 200)
                 self.assertNotIn('dobe', d['summary'].lower())

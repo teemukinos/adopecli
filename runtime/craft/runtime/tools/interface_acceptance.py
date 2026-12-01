@@ -202,7 +202,7 @@ bp=call('missing font project','create-project','Missing font refusal')['id'];ba
 for node in bad['nodes']:
  if node['type']=='image':node['asset']=ba
  if node['type']=='text':node['font_family']='Unavailable Interface Qualification Font'
-before=call('missing font head before','project',bp);failed=job('missing-font',bp,'interface.create',bad,success=False);check('font' in json.dumps(failed).lower(),'missing font fails without silent substitution');check(before==call('missing font head after','project',bp),'missing font publishes no project head')
+before=call('missing font head before','project',bp);request=out/'missing-font-request.json';request.write_text(json.dumps(bad));run('missing-font submit',[cli,'--state',state,'submit',bp,'interface.create','--parameters',request,'--key','missing-font'],1);check('not bundled' in logs[-1]['stderr'],'missing font is refused at submit without silent substitution');check(before==call('missing font head after','project',bp),'missing font publishes no project head')
 foreign=out/'foreign.figcraft'
 with zipfile.ZipFile(source/'native/document.figcraft') as reader,zipfile.ZipFile(foreign,'x',zipfile.ZIP_DEFLATED) as writer:
  for name in reader.namelist():

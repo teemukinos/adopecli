@@ -16,6 +16,17 @@ from .animate_properties import easing, f32
 from .animate_unicode import trim
 from . import video
 
+
+def bundled_families():
+    """The font families the Animate engine bundles, from animate_fonts.json."""
+    from .animate_text import CATALOG
+    return sorted({face['family'] for face in CATALOG['faces'].values()})
+
+
+def ascii_lower(value):
+    from .animate_text import ascii_lower as lower
+    return lower(value)
+
 MAX_OBJECTS = 512
 
 
@@ -46,6 +57,11 @@ def node_params(node):
         if (not text(node['text'], 8192) or not trim(node['text']) or len(node['text'].encode('utf-8')) > 32768
                 or not text(node['font'], 128) or not trim(node['font']) or len(node['font'].encode('utf-8')) > 256):
             raise ValueError('Animate authored text or font exceeds its budget or is blank')
+        families = bundled_families()
+        if ascii_lower(trim(node['font'])) not in {ascii_lower(f) for f in families}:
+            # The engine renders only its bundled fonts; refuse others at submit, not in the worker.
+            raise ValueError(f"Animate text node {node['name']!r}: font family {node['font']!r} is not bundled; use one of: "
+                             + ', '.join(families))
         if not format.number(node['size'], 1, 2000):
             raise ValueError('Animate text size must be between 1 and 2000')
         if any(type(node.get(key, False)) is not bool for key in ('bold', 'italic')):

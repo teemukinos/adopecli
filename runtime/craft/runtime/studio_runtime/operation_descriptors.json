@@ -6608,12 +6608,14 @@
          "x": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "x relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "y": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "y relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "width": {
           "type": "number",
@@ -6731,12 +6733,14 @@
          "x": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "x relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "y": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "y relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "width": {
           "type": "number",
@@ -6824,12 +6828,14 @@
          "x": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "x relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "y": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "y relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "width": {
           "type": "number",
@@ -6894,12 +6900,14 @@
          "x": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "x relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "y": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "y relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "width": {
           "type": "number",
@@ -6956,12 +6964,14 @@
          "x": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "x relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "y": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "y relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "width": {
           "type": "number",
@@ -7024,12 +7034,14 @@
          "x": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "x relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "y": {
           "type": "number",
           "minimum": -8192,
-          "maximum": 8192
+          "maximum": 8192,
+          "description": "y relative to the parent's top-left corner, or to the page for a node without a parent. An auto layout parent places its children itself."
          },
          "width": {
           "type": "number",

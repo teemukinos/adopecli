@@ -36,6 +36,18 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def job_summary(job):
+    """A job as clients see it by default: everything except the submitted request.
+
+    The request repeats the whole parameter document, which can be tens of
+    kilobytes. request_bytes says how big it is; ask for the full job to read it.
+    """
+    out = {key: value for key, value in job.items() if key != "request"}
+    if "request" in job:
+        out["request_bytes"] = len(canonical(job["request"]).encode())
+    return out
+
+
 def identifier(value):
     if not isinstance(value, str) or not value or len(value) > 200 or "\0" in value:
         raise ValueError("invalid identifier")

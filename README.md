@@ -83,10 +83,13 @@ Each command prints JSON. Replace the placeholders with values from earlier outp
 - `JOB_ID` is the `id` that `submit` prints.
 - `REVISION_ID` is the `result_revision` that `job` prints once the job's `state`
   is `succeeded`. Until then, run `bin/dope job JOB_ID` again every few seconds.
+  `job` leaves out the parameters you submitted; add `--full` to see them.
 
 `checkout` writes the revision's files to a new folder, here `./out`; the folder
 must not exist yet. `bin/dope describe` shows each operation's parameters and an
-example, and `examples/` has a parameter file for every engine.
+example, and `examples/` has a parameter file for every engine. For
+`interface.create` and `animate.create`, `describe` also lists the bundled fonts
+under `fonts`, and `submit` refuses any other font.
 
 `bin/dope help` lists the commands and `bin/dope rules` lists the editing rules.
 Submitting a job starts a background worker if none is running, so jobs finish even

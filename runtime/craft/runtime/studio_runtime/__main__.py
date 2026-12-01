@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from .store import Store
+from .store import Store, job_summary
 from . import capabilities, on_demand_worker
 
 # Commands shown by --help, in this order. Everything else is advanced.
@@ -125,6 +125,8 @@ def main(argv=None, product='studio', checkout=False):
     submit.add_argument('--usage-workflow', help='Account for all job attempts in this usage workflow')
     for name in ("job", "cancel", "events", "revision"):
         cmd = sub.add_parser(name); cmd.add_argument("id")
+        if name == "job":
+            cmd.add_argument("--full", action="store_true", help="Include the submitted request (left out by default)")
     export = sub.add_parser("checkout"); export.add_argument("revision"); export.add_argument("destination")
     retry = sub.add_parser("retry"); retry.add_argument("job"); retry.add_argument("--key", required=True)
     asset = sub.add_parser("import-asset"); asset.add_argument("project"); asset.add_argument("source")
@@ -214,9 +216,11 @@ def main(argv=None, product='studio', checkout=False):
             parameters = read_parameters(args.parameters)
             from . import rules
             rules.check_submit(store, "local", args.project, args.operation, parameters, args.source, args.key)
-            result = store.submit("local", args.project, args.operation, parameters, args.key, args.source, args.timeout, usage_workflow=args.usage_workflow)
-        elif args.command == "job": result = store.get_job("local", args.id)
-        elif args.command == "cancel": result = store.cancel("local", args.id)
+            result = job_summary(store.submit("local", args.project, args.operation, parameters, args.key, args.source, args.timeout, usage_workflow=args.usage_workflow))
+        elif args.command == "job":
+            result = store.get_job("local", args.id)
+            if not args.full: result = job_summary(result)
+        elif args.command == "cancel": result = job_summary(store.cancel("local", args.id))
         elif args.command == "events": result = store.events("local", args.id)
         elif args.command == "revision":
             from .rules import with_native_document
@@ -232,7 +236,7 @@ def main(argv=None, product='studio', checkout=False):
         elif args.command == "limits":
             changes = {name: getattr(args, name) for name in limits.DEFAULTS if getattr(args, name) is not None}
             result = limits.save(store.root, changes) if changes else limits.load(store.root)
-        elif args.command == "retry": result = store.retry("local", args.job, args.key, capabilities.RETRY_SAFE)
+        elif args.command == "retry": result = job_summary(store.retry("local", args.job, args.key, capabilities.RETRY_SAFE))
         elif args.command == "import-asset": result = store.import_asset("local", args.project, args.source)
         elif args.command == "import-project": result = store.import_project("local", args.bundle, args.name)
         elif args.command == "worker":

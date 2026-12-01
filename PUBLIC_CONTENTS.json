@@ -26,9 +26,9 @@
       "sha256": "5aa932b95824ca269b3f4df6dbbe2b68879d732869d34c56d52839718c8ddd4e"
     },
     "README.md": {
-      "bytes": 5497,
+      "bytes": 5709,
       "mode": "0o644",
-      "sha256": "d7e4c30360432f37fb64fbef812c7548f36e453fa0095365170fe6864566f80c"
+      "sha256": "67181db94be74db779f7905ce13135becb1fbe4a8959a3d7e007caf53b681836"
     },
     "SECURITY.md": {
       "bytes": 754,
@@ -68,7 +68,7 @@
     "runtime/craft/CAPABILITIES.json": {
       "bytes": 126358,
       "mode": "0o644",
-      "sha256": "6da2f8bdb0b2d91e50b68a3fa18c62f99204a11ead3ef8951b6df65ed800760a"
+      "sha256": "3a93f05d468509a53783c126c62a9ecf5b71fbfc9485ac2116d7cf8333556f9d"
     },
     "runtime/craft/CAPABILITIES.md": {
       "bytes": 6406,
@@ -149,6 +149,11 @@
       "bytes": 2720,
       "mode": "0o644",
       "sha256": "2ac7aa356d71ef0b3316bbb0438cdbe67e65a61e2781dd5fe79ddf592d24424e"
+    },
+    "runtime/craft/engines/generate_interface_fonts.py": {
+      "bytes": 1714,
+      "mode": "0o644",
+      "sha256": "252b5c61234d07a968598e27e3a0170f1d9beed464862cd365334876f4cbcfeb"
     },
     "runtime/craft/engines/image.lock.json": {
       "bytes": 1547,
@@ -631,9 +636,9 @@
       "sha256": "807f29d86c7d928f17e5d4ecab6d1b99f3d2f716fd639c6bbbd0da6d533e634f"
     },
     "runtime/craft/runtime/studio_runtime/__main__.py": {
-      "bytes": 14624,
+      "bytes": 14893,
       "mode": "0o644",
-      "sha256": "e61d6a505ba049a764b1f54642a45641769f1006d1aa9698f3a4e0fd274106f5"
+      "sha256": "c23d4624be1856a8a035fe64af6a8648d592f9149116e55f8b64c195fad084c2"
     },
     "runtime/craft/runtime/studio_runtime/agent.py": {
       "bytes": 25362,
@@ -786,9 +791,9 @@
       "sha256": "0eba14a3c94bec3b058d32d221157e0d5598f66b851bf92d2508e07f0e3b4f6a"
     },
     "runtime/craft/runtime/studio_runtime/animate_scene.py": {
-      "bytes": 17345,
+      "bytes": 18068,
       "mode": "0o644",
-      "sha256": "48113f5d012ebed46a4932f390d35c906cc0404aa8591e252bfd041e7f1859f4"
+      "sha256": "aee4de28e9adbd3720527773699bd3e90bd3d05d7bb13256feb5298aa5e47884"
     },
     "runtime/craft/runtime/studio_runtime/animate_semantics.py": {
       "bytes": 15034,
@@ -991,9 +996,9 @@
       "sha256": "84d168fa0f641fa5563a60c29d126079cbc74316aa5f5fcaad27fca10c32d5f9"
     },
     "runtime/craft/runtime/studio_runtime/descriptors.py": {
-      "bytes": 1950,
+      "bytes": 3821,
       "mode": "0o644",
-      "sha256": "ba6b42aa052d546e2af0ca2199b632c021b2a889f78256405f1cca67578587a6"
+      "sha256": "d2e3801ed95ba72b7d7939fe2bfb2acbd950abf45b20a9a92b54df8ff385bcd8"
     },
     "runtime/craft/runtime/studio_runtime/doctor.py": {
       "bytes": 2648,
@@ -1075,6 +1080,11 @@
       "mode": "0o644",
       "sha256": "949b55cf1d2bf19ce0676ed8c8be4aa424a1f5d15c2bb21cb3803ae9f16e8e73"
     },
+    "runtime/craft/runtime/studio_runtime/interface_fonts.json": {
+      "bytes": 3852,
+      "mode": "0o644",
+      "sha256": "8b9bf26825d2796127105c6a0441c814bd6971127f1ba2ac9dcbdb59e8ff1a54"
+    },
     "runtime/craft/runtime/studio_runtime/interface_project.py": {
       "bytes": 7806,
       "mode": "0o644",
@@ -1086,9 +1096,9 @@
       "sha256": "5f22ad9ba4bce2fa11852531c59473bb6842730e385b39c872ae893bd9a6aed7"
     },
     "runtime/craft/runtime/studio_runtime/interface_scene.py": {
-      "bytes": 19416,
+      "bytes": 20237,
       "mode": "0o644",
-      "sha256": "4b5b78f6138a7832388dee703310fc6768bbfb49f792bfe7eecb457d4b4ec242"
+      "sha256": "5c6fc286bdc2e7a4e57ce2bc97ff7d847e603c0ea744f13df86653d6419947b9"
     },
     "runtime/craft/runtime/studio_runtime/interface_text.py": {
       "bytes": 10171,
@@ -1236,9 +1246,9 @@
       "sha256": "f3236c4a2fe153a68c4471e488dddbf87d68f0b4721aa2d7452d0a60a19d7c5b"
     },
     "runtime/craft/runtime/studio_runtime/mcp.py": {
-      "bytes": 15642,
+      "bytes": 15869,
       "mode": "0o644",
-      "sha256": "482c51381f0fec4595fce0d3f26089ea7a7edc4b5e81ee03850a7d9c9963105c"
+      "sha256": "a7b32a2c606192de6c09e550f500328df33b6f69923e96a3340c8c023e2216be"
     },
     "runtime/craft/runtime/studio_runtime/media_binding.py": {
       "bytes": 1044,
@@ -1311,9 +1321,9 @@
       "sha256": "36cc19989511b1a4a873e7b3e3efb148ea738786272a39ef63dbd81dfcc48fe4"
     },
     "runtime/craft/runtime/studio_runtime/operation_descriptors.json": {
-      "bytes": 536939,
+      "bytes": 538931,
       "mode": "0o644",
-      "sha256": "54b5b54a8a2a8a2debfd686272ac8f8953aadf2f96828e424932b753529849d5"
+      "sha256": "2fbcc5d544ac3753ba7157106cb5a15bf482e5abf46f6e39ef7c1261577b339f"
     },
     "runtime/craft/runtime/studio_runtime/pdf.py": {
       "bytes": 41094,
@@ -1491,9 +1501,9 @@
       "sha256": "736b7e0f2b86d7a4aaaa52f830365f4496c9c180503c2498a05b4d22fa2f663b"
     },
     "runtime/craft/runtime/studio_runtime/store.py": {
-      "bytes": 40335,
+      "bytes": 40793,
       "mode": "0o644",
-      "sha256": "1410188cc18f35b610517fa6b9953825c6d162fb6ea80e7524f4ed7aeb2dc782"
+      "sha256": "6d19a92881b35a4ded149395b7e239ec53f4d856372ffb130f9b855916b7f10a"
     },
     "runtime/craft/runtime/studio_runtime/surface_binding.py": {
       "bytes": 623,
@@ -1901,9 +1911,9 @@
       "sha256": "693102f89bb454859247b26f907d49f7e73ca9c3f8e53bd2f71cab196ecd2e80"
     },
     "runtime/craft/runtime/tools/interface_acceptance.py": {
-      "bytes": 23144,
+      "bytes": 23295,
       "mode": "0o644",
-      "sha256": "7cf4c9600bc34b68824525d88515116e617ad0f9f271b2a5f456ec89e984a403"
+      "sha256": "9e4b143f9a1eb6e5746df9d675c47bf7547b0d6f821826f535303a3dcfd6fc37"
     },
     "runtime/craft/runtime/tools/layout_replacement_acceptance.py": {
       "bytes": 16734,
@@ -2036,14 +2046,19 @@
       "sha256": "01cb31dbd77fc3a979985d809882c8e886bd864d73e444422cefb3a76a46e137"
     },
     "runtime/craft/runtime/tools/test_descriptors.py": {
-      "bytes": 9619,
+      "bytes": 9735,
       "mode": "0o644",
-      "sha256": "793fb71f19bd414fcdcaf4d0c6761a6f451d9a3ee1a1157a6f4b36a83ade47f8"
+      "sha256": "ae8e5123bd56646dcf528f252c51cc483b57070d6e829940f55f387c79ce1b55"
     },
     "runtime/craft/runtime/tools/test_doctor.py": {
       "bytes": 4063,
       "mode": "0o644",
       "sha256": "fd7841d4277fb7690a4f3e85ee58dc380087fb08f13b1719f20d9b295a23424b"
+    },
+    "runtime/craft/runtime/tools/test_job_summary_and_fonts.py": {
+      "bytes": 6845,
+      "mode": "0o644",
+      "sha256": "4884537d7617fa75646a1a49a99e0ca5cfd7eab73695b08cd9956ee4fc6f997f"
     },
     "runtime/craft/runtime/tools/test_layout_replacement.py": {
       "bytes": 3417,
@@ -2660,7 +2675,7 @@
       "source": "runtime/LICENSE"
     },
     "README.md": {
-      "git_blob": "37fbeb5907e922700920573c2de8e41de2eea2e6",
+      "git_blob": "86db807285950958ab55d68bf71168190f1f5dfc",
       "overlay": false,
       "source": "runtime/release/public-root/README.md"
     },
@@ -2700,7 +2715,7 @@
       "source": "runtime/LICENSE"
     },
     "runtime/craft/CAPABILITIES.json": {
-      "git_blob": "331b301f0d506e4bab9535b133efb51d77f9575a",
+      "git_blob": "0c04c9dae569fa88cb3fad2c071385ec0a86e96c",
       "overlay": false,
       "source": "runtime/craft/CAPABILITIES.json"
     },
@@ -2783,6 +2798,11 @@
       "git_blob": "789244ca1325e3f3065e5dd27ea12600f9fcaf33",
       "overlay": false,
       "source": "runtime/craft/engines/generate_animate_unicode.py"
+    },
+    "runtime/craft/engines/generate_interface_fonts.py": {
+      "git_blob": "0a205d43e199dc7820deff2c60f6a307fc3d1f88",
+      "overlay": false,
+      "source": "runtime/craft/engines/generate_interface_fonts.py"
     },
     "runtime/craft/engines/image.lock.json": {
       "git_blob": "5453f65eee62388bbf493c5753afd9947fe77945",
@@ -3265,7 +3285,7 @@
       "source": "runtime/craft/runtime/studio_runtime/__init__.py"
     },
     "runtime/craft/runtime/studio_runtime/__main__.py": {
-      "git_blob": "2e26d6edc8ca21bf11031dc14dedcc5fbfafb5e7",
+      "git_blob": "40a0d5d85cae239c71906dd9da0ae4bd076bb0f9",
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/__main__.py"
     },
@@ -3420,7 +3440,7 @@
       "source": "runtime/craft/runtime/studio_runtime/animate_revision.py"
     },
     "runtime/craft/runtime/studio_runtime/animate_scene.py": {
-      "git_blob": "c5bff7b591ccc987ee302fdb24f2ce6e007a3b7f",
+      "git_blob": "355b098c6ff3b75c7679c7426521a56aa89fd8b9",
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/animate_scene.py"
     },
@@ -3625,7 +3645,7 @@
       "source": "runtime/craft/runtime/studio_runtime/construction_support.py"
     },
     "runtime/craft/runtime/studio_runtime/descriptors.py": {
-      "git_blob": "66a10ef449fea202bc802daddc017888803499c5",
+      "git_blob": "40d99b900aba4fdba7d57a3724fa745f88d7442a",
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/descriptors.py"
     },
@@ -3709,6 +3729,11 @@
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/interface_engine.py"
     },
+    "runtime/craft/runtime/studio_runtime/interface_fonts.json": {
+      "git_blob": "720f3146af0782dbb9b0c2b4f07b6384687379c4",
+      "overlay": false,
+      "source": "runtime/craft/runtime/studio_runtime/interface_fonts.json"
+    },
     "runtime/craft/runtime/studio_runtime/interface_project.py": {
       "git_blob": "2c49cfd2d21823bbfde4ac9a3da60a35023475a6",
       "overlay": false,
@@ -3720,7 +3745,7 @@
       "source": "runtime/craft/runtime/studio_runtime/interface_revision.py"
     },
     "runtime/craft/runtime/studio_runtime/interface_scene.py": {
-      "git_blob": "02d1fe1e56c64b5d34d835b45d0668a54ca8c54b",
+      "git_blob": "a341fb9369ad3a94f81686b06d02d47c0e7a4846",
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/interface_scene.py"
     },
@@ -3870,7 +3895,7 @@
       "source": "runtime/craft/runtime/studio_runtime/material_values.py"
     },
     "runtime/craft/runtime/studio_runtime/mcp.py": {
-      "git_blob": "b161831e403898cff788b1e9b7a264475fe7c4d0",
+      "git_blob": "8b323b2f5e68adbe00be090826f07ef13adb4e5b",
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/mcp.py"
     },
@@ -3945,7 +3970,7 @@
       "source": "runtime/craft/runtime/studio_runtime/on_demand_worker.py"
     },
     "runtime/craft/runtime/studio_runtime/operation_descriptors.json": {
-      "git_blob": "ce3f1b46ea920ad6a857f3eb5dddfa96914d03dd",
+      "git_blob": "f7311de25ea792ed0bc72fb6e7c65c6c62e9516a",
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/operation_descriptors.json"
     },
@@ -4125,7 +4150,7 @@
       "source": "runtime/craft/runtime/studio_runtime/slides_text.py"
     },
     "runtime/craft/runtime/studio_runtime/store.py": {
-      "git_blob": "310183b9f01ccb44e5a2d20af257ee0f606a3da8",
+      "git_blob": "fdbf87edc7b21a5fe9ab420b7e2bc87fc9768a79",
       "overlay": false,
       "source": "runtime/craft/runtime/studio_runtime/store.py"
     },
@@ -4535,7 +4560,7 @@
       "source": "runtime/craft/runtime/tools/inspect_host_acceptance.py"
     },
     "runtime/craft/runtime/tools/interface_acceptance.py": {
-      "git_blob": "4c75718010f6384ecc94c2c183b8d3780095b671",
+      "git_blob": "110e2cec7f2790dd7608141dbe4bdff9ab4a4785",
       "overlay": false,
       "source": "runtime/craft/runtime/tools/interface_acceptance.py"
     },
@@ -4670,7 +4695,7 @@
       "source": "runtime/craft/runtime/tools/test_construction.py"
     },
     "runtime/craft/runtime/tools/test_descriptors.py": {
-      "git_blob": "ba0bbac72a3ea9fd2c0a0d3c4c2032f0262d8b04",
+      "git_blob": "c8d56d80c4356ca6036798d108898856c40c86c6",
       "overlay": false,
       "source": "runtime/craft/runtime/tools/test_descriptors.py"
     },
@@ -4678,6 +4703,11 @@
       "git_blob": "52b5229383292bccd4f948c45c06f5ad4be7225c",
       "overlay": false,
       "source": "runtime/craft/runtime/tools/test_doctor.py"
+    },
+    "runtime/craft/runtime/tools/test_job_summary_and_fonts.py": {
+      "git_blob": "bdbedbc903c51336566ea7ef697ed3218da01888",
+      "overlay": false,
+      "source": "runtime/craft/runtime/tools/test_job_summary_and_fonts.py"
     },
     "runtime/craft/runtime/tools/test_layout_replacement.py": {
       "git_blob": "fb411bf00e42e041d3ac63625af33fad87c6ad2c",
@@ -5270,7 +5300,7 @@
     "documentation_sha256": "c0f603932359d092f1c0ad41b4ac34b93fc2d695a6b1ac49f42344520b62a06e",
     "operation_qualification_established": false,
     "source_files": 250,
-    "source_sha256": "b714847fdbaddf6e725a44f8b7cb81735658ee88c2ad42673a92bae3ebf84e54"
+    "source_sha256": "56dd4bc1ffee9eb8f1c358ee453746f266b3ba48b11442184e79059fce7eff48"
   },
-  "source_revision": "e1cc64b4590f73d759e9e71f47a69ed731bf328e"
+  "source_revision": "d690d16afbb5db660b23caf6029a4e3373ee879f"
 }

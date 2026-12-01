@@ -4,6 +4,7 @@ This is private adapter machinery. Export visibility, cold reopen, immutable
 revision publication and durable jobs are separate gates.
 """
 import hashlib
+import json
 from pathlib import Path
 
 from . import interface_document as document, video
@@ -13,6 +14,18 @@ COMMON = {'name', 'type', 'parent', 'x', 'y', 'width', 'height', 'opacity'}
 FRAME = {'color', 'clip', 'radius', 'layout', 'gap', 'padding', 'sizing_h', 'sizing_v', 'main_align', 'cross_align'}
 TEXT = {'text', 'font_family', 'font_style', 'font_size', 'color', 'text_resize'}
 RESIZE = {'fixed': 'none', 'height': 'height', 'content': 'widthAndHeight'}
+# The engine renders only its bundled fonts. Checking them here refuses a bad
+# font at submit, instead of in the worker after the job was accepted.
+FONTS = json.loads(Path(__file__).with_name('interface_fonts.json').read_text())['families']
+
+
+def font_problem(family, style):
+    """None when the engine bundles this family and style, else what to use instead."""
+    if family not in FONTS:
+        return f'font family {family!r} is not bundled; use one of: ' + ', '.join(FONTS)
+    if style not in FONTS[family]:
+        return f'{family} has no {style!r} style; use one of: ' + ', '.join(FONTS[family])
+    return None
 
 
 def text(value, maximum, empty=False):
@@ -71,6 +84,9 @@ def validate(params):
                     or not isinstance(node.get('text_resize', 'fixed'), str)
                     or node.get('text_resize', 'fixed') not in RESIZE):
                 raise ValueError('Interface text requires bounded content and explicit typography')
+            problem = font_problem(node['font_family'], node['font_style'])
+            if problem:
+                raise ValueError(f"Interface text node {node['name']!r}: {problem}")
             total_text += len(node['text'].encode('utf-8'))
         elif kind == 'image':
             if (not isinstance(node.get('asset'), str) or not video.ASSET.fullmatch(node['asset'])

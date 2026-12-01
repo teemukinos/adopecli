@@ -33,10 +33,49 @@ def describe(operation):
         raise ValueError(f'unknown operation {operation!r}; run "dope capabilities" to list the operations')
     descriptor = {'schema_version': SCHEMA_VERSION, 'operation': operation, 'family': operation.split('.')[0],
                   'summary': entry['summary'], 'source_required': entry['source_required'],
-                  'parameters': entry['parameters'], 'example': entry['example'],
+                  'parameters': json.loads(json.dumps(entry['parameters'])), 'example': entry['example'],
                   'rules': rules(entry['source_required'], entry['parameters'])}
+    fonts = bundled_fonts(operation)
+    if fonts:
+        # Text renders only in the engine's bundled fonts, and submit refuses others.
+        descriptor['fonts'] = fonts
+        _restrict_font_family(descriptor['parameters'], list(fonts))
     # Sorted keys make the CLI, describe --all and MCP output byte-identical.
     return json.loads(json.dumps(descriptor, sort_keys=True))
+
+
+def bundled_fonts(operation):
+    """The font families and styles an operation's text may use, or None when it does not check them."""
+    if operation == 'interface.create':
+        from .interface_scene import FONTS
+        return FONTS
+    if operation == 'animate.create':
+        # Animate picks a face with its bold and italic flags.
+        from .animate_text import CATALOG
+        fonts = {}
+        for face in CATALOG['faces'].values():
+            name = {400: 'Regular', 700: 'Bold'}.get(face['weight'])
+            if name is None:
+                continue  # only faces the bold and italic flags can select
+            if face['italic']:
+                name = 'Italic' if name == 'Regular' else name + ' Italic'
+            fonts.setdefault(face['family'], []).append(name)
+        return {family: sorted(styles) for family, styles in sorted(fonts.items())}
+    return None
+
+
+def _restrict_font_family(schema, families):
+    if isinstance(schema, dict):
+        if isinstance(schema.get('properties'), dict) and 'font_family' in schema['properties']:
+            schema['properties']['font_family'] = {**schema['properties']['font_family'], 'enum': families}
+            schema['properties']['font_style'] = {
+                **schema['properties']['font_style'],
+                'description': 'A style of font_family, exactly as listed under fonts (for example Regular or Bold).'}
+        for value in schema.values():
+            _restrict_font_family(value, families)
+    elif isinstance(schema, list):
+        for value in schema:
+            _restrict_font_family(value, families)
 
 
 def describe_all():

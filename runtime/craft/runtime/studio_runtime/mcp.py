@@ -2,7 +2,7 @@
 import json
 import sys
 from . import capabilities
-from .store import Store
+from .store import Store, job_summary
 
 
 def schema(properties, required):
@@ -47,8 +47,8 @@ TOOLS = [
      "inputSchema": schema({"bundle": STRING, "name": STRING}, ["bundle", "name"])},
     {"name": "studio_retry_job", "description": "Explicitly retry an isolated local operation, with an idempotency key and three-attempt limit. External provider operations are excluded.",
      "inputSchema": schema({"job": STRING, "idempotency_key": STRING}, ["job", "idempotency_key"])},
-    {"name": "studio_get_job", "description": "Read persistent job status, cancellation state and result revision.",
-     "inputSchema": schema({"job": STRING}, ["job"])},
+    {"name": "studio_get_job", "description": "Read job status, cancellation state, error and result revision. The submitted request is left out; set full=true to include it.",
+     "inputSchema": schema({"job": STRING, "full": {"type": "boolean", "default": False}}, ["job"])},
     {"name": "studio_cancel_job", "description": "Request cancellation; running jobs are cancelled only after their process group stops.",
      "inputSchema": schema({"job": STRING}, ["job"])},
     {"name": "studio_get_revision", "description": "Read immutable native and exported artifact metadata with hashes.",
@@ -115,15 +115,17 @@ def invoke(store, name, args, product='studio'):
         return rules.describe()
     if name == "studio_import_asset": return store.import_asset("local", args["project"], args["source"])
     if name == "studio_import_project": return store.import_project("local", args["bundle"], args["name"])
-    if name == "studio_retry_job": return store.retry("local", args["job"], args["idempotency_key"], capabilities.RETRY_SAFE)
+    if name == "studio_retry_job": return job_summary(store.retry("local", args["job"], args["idempotency_key"], capabilities.RETRY_SAFE))
     if name == "studio_create_project": return store.create_project("local", args["name"])
     if name == "studio_submit_job":
         from . import rules
         rules.check_submit(store, "local", args["project"], args["operation"], args["parameters"], args.get("source_revision"), args["idempotency_key"])
-        return store.submit("local", args["project"], args["operation"], args["parameters"],
-                            args["idempotency_key"], args.get("source_revision"), args.get("timeout_seconds", 600), usage_workflow=args.get('usage_workflow'))
-    if name == "studio_get_job": return store.get_job("local", args["job"])
-    if name == "studio_cancel_job": return store.cancel("local", args["job"])
+        return job_summary(store.submit("local", args["project"], args["operation"], args["parameters"],
+                            args["idempotency_key"], args.get("source_revision"), args.get("timeout_seconds", 600), usage_workflow=args.get('usage_workflow')))
+    if name == "studio_get_job":
+        job = store.get_job("local", args["job"])
+        return job if args.get("full") else job_summary(job)
+    if name == "studio_cancel_job": return job_summary(store.cancel("local", args["job"]))
     if name == "studio_get_revision":
         from .rules import with_native_document
         return with_native_document(store.get_revision("local", args["revision"]))
